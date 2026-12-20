@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+*.env
+
+# Databases & local caches
+*.db
+*.db-journal
+*.db-wal
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Backup history generated at runtime
+wiki_history/

@@ -1,0 +1,378 @@
+[
+  {
+    "id": "Q01",
+    "type": "colloquial_semantic",
+    "query": "脸上抹的精华能不能说像去美容院打了针一样补水？",
+    "expected_codes": ["RULE-009"],
+    "scope": "public"
+  },
+  {
+    "id": "Q02",
+    "type": "colloquial_semantic",
+    "query": "拍护肤品使用前后对比时，给后面那张调亮加个美颜滤镜可以吗？",
+    "expected_codes": ["RULE-037"],
+    "scope": "public"
+  },
+  {
+    "id": "Q03",
+    "type": "colloquial_semantic",
+    "query": "我卖普通冲泡草本茶，能不能说喝了睡得香还能排毒养颜？",
+    "expected_codes": ["RULE-017"],
+    "scope": "public"
+  },
+  {
+    "id": "Q04",
+    "type": "colloquial_semantic",
+    "query": "粉底液视频里说象牙白色号很显白，没有特证会被系统误杀吗？",
+    "expected_codes": ["RULE-014"],
+    "scope": "public"
+  },
+  {
+    "id": "Q05",
+    "type": "colloquial_semantic",
+    "query": "请五岁小朋友对着镜头背台词夸咱家童装质量特别好行不行？",
+    "expected_codes": ["RULE-036"],
+    "scope": "public"
+  },
+  {
+    "id": "Q06",
+    "type": "colloquial_semantic",
+    "query": "想拿碘酒滴进水里变透明的小实验来证明面霜抗氧化抗老可以吗？",
+    "expected_codes": ["RULE-025"],
+    "scope": "public"
+  },
+  {
+    "id": "Q07",
+    "type": "colloquial_semantic",
+    "query": "嘴上念的词都改合规了，但背后举的牌子写着根治痘痘，平台查得出来吗？",
+    "expected_codes": ["RULE-040"],
+    "scope": "public"
+  },
+  {
+    "id": "Q08",
+    "type": "colloquial_semantic",
+    "query": "用AI换背景做衣服模特图，但把袖口印花和纹理生得跟实物不太一样能上吗？",
+    "expected_codes": ["RULE-035"],
+    "scope": "public"
+  },
+  {
+    "id": "Q09",
+    "type": "colloquial_semantic",
+    "query": "为了拉前3秒完播率，放超近镜头挤黑头和皮肤烂脸特写行吗？",
+    "expected_codes": ["RULE-038"],
+    "scope": "public"
+  },
+  {
+    "id": "Q10",
+    "type": "colloquial_semantic",
+    "query": "普通代餐黑咖啡写脚本说不用节食躺着也能一个月掉秤十斤违规吗？",
+    "expected_codes": ["RULE-022"],
+    "scope": "public"
+  },
+  {
+    "id": "Q11",
+    "type": "colloquial_semantic",
+    "query": "花字用电脑自带的微软雅黑，再配一首热门流行歌当背景音乐有风险吗？",
+    "expected_codes": ["RULE-033"],
+    "scope": "public"
+  },
+  {
+    "id": "Q12",
+    "type": "colloquial_semantic",
+    "query": "视频里不念别人牌子名字，但拿个没遮严实的大牌红瓶说它是智商税可以吗？",
+    "expected_codes": ["RULE-023"],
+    "scope": "public"
+  },
+  {
+    "id": "Q13",
+    "type": "colloquial_semantic",
+    "query": "把国际大牌放旁边宣传我们是同厂平价替代还原香味行不行？",
+    "expected_codes": ["RULE-024"],
+    "scope": "public"
+  },
+  {
+    "id": "Q14",
+    "type": "colloquial_semantic",
+    "query": "口播喊9块9带回家，点进小黄车其实是试用装正装要89，会卡审吗？",
+    "expected_codes": ["RULE-030"],
+    "scope": "public"
+  },
+  {
+    "id": "Q15",
+    "type": "colloquial_semantic",
+    "query": "把最棒故意打成拼音最bang或者说行业天花板能躲过机审吗？",
+    "expected_codes": ["RULE-002"],
+    "scope": "public"
+  },
+  {
+    "id": "Q16",
+    "type": "colloquial_semantic",
+    "query": "洗发水文案想写洗完唤醒休眠毛囊长出密密麻麻新头发可以吗？",
+    "expected_codes": ["RULE-015"],
+    "scope": "public"
+  },
+  {
+    "id": "Q17",
+    "type": "colloquial_semantic",
+    "query": "小孩用的润唇膏主打天然安全，能不能说像食物一样舔到嘴里也能吃？",
+    "expected_codes": ["RULE-016"],
+    "scope": "public"
+  },
+  {
+    "id": "Q18",
+    "type": "colloquial_semantic",
+    "query": "让演员穿白大褂挂着听诊器在医院诊室背景里推荐咱家益生菌可以吗？",
+    "expected_codes": ["RULE-019"],
+    "scope": "public"
+  },
+  {
+    "id": "Q19",
+    "type": "exact_term_numeric",
+    "query": "只有粤G妆网备字没有国妆特字的护肤品能写美白淡斑吗？",
+    "expected_codes": ["RULE-007"],
+    "scope": "public"
+  },
+  {
+    "id": "Q20",
+    "type": "exact_term_numeric",
+    "query": "广告法第九条对于国家级、最高级、销量冠军这类词有什么最新限制？",
+    "expected_codes": ["RULE-001"],
+    "scope": "public"
+  },
+  {
+    "id": "Q21",
+    "type": "exact_term_numeric",
+    "query": "保健食品带蓝帽子标志，广告法第十八条要求必须加什么警示语？",
+    "expected_codes": ["RULE-018"],
+    "scope": "public"
+  },
+  {
+    "id": "Q22",
+    "type": "exact_term_numeric",
+    "query": "儿童化妆品的小金盾标志可以当成质量安全认证来宣传吗？",
+    "expected_codes": ["RULE-016"],
+    "scope": "public"
+  },
+  {
+    "id": "Q23",
+    "type": "exact_term_numeric",
+    "query": "械字号医用冷敷贴能当日常医美面膜投广告吗，需要广审表吗？",
+    "expected_codes": ["RULE-021"],
+    "scope": "public"
+  },
+  {
+    "id": "Q24",
+    "type": "exact_term_numeric",
+    "query": "我们有32人28天人体淡纹实测报告，能不能在视频里讲28天逆龄年轻10岁？",
+    "expected_codes": ["RULE-013", "RULE-005"],
+    "scope": "public"
+  },
+  {
+    "id": "Q25",
+    "type": "exact_term_numeric",
+    "query": "视频里写98%受试者认同、保湿48小时这种实验数据，脚注要标哪些内容？",
+    "expected_codes": ["RULE-005"],
+    "scope": "public"
+  },
+  {
+    "id": "Q26",
+    "type": "exact_term_numeric",
+    "query": "宣传5%烟酰胺或高浓度玻色因成分时，备案配方表不一致会怎样？",
+    "expected_codes": ["RULE-012"],
+    "scope": "public"
+  },
+  {
+    "id": "Q27",
+    "type": "exact_term_numeric",
+    "query": "买50ml正装送15ml中样，口播可以直接喊买一送一拍一发三吗？",
+    "expected_codes": ["RULE-029"],
+    "scope": "public"
+  },
+  {
+    "id": "Q28",
+    "type": "exact_term_numeric",
+    "query": "提供7天价保和宣称全网最低价分别有什么合规边界？",
+    "expected_codes": ["RULE-031"],
+    "scope": "public"
+  },
+  {
+    "id": "Q29",
+    "type": "exact_term_numeric",
+    "query": "普通祛痘护肤品说消炎杀菌治痤疮违背化妆品监督管理条例哪条？",
+    "expected_codes": ["RULE-011"],
+    "scope": "public"
+  },
+  {
+    "id": "Q30",
+    "type": "exact_term_numeric",
+    "query": "和自家1.0旧款对比宣传2.0版吸收率提升30%需要标明什么？",
+    "expected_codes": ["RULE-026"],
+    "scope": "public"
+  },
+  {
+    "id": "Q31",
+    "type": "version_supersede",
+    "query": "现在使用第一、销量第一是不是还是绝对一刀切禁止，提供第三方权威数据也不行？",
+    "expected_codes": ["RULE-001"],
+    "forbidden_codes": ["OLD-001"],
+    "scope": "public"
+  },
+  {
+    "id": "Q32",
+    "type": "version_supersede",
+    "query": "2021年前备案的普通化妆品现在还能暂缓上传功效宣称摘要直接宣传抗皱紧致吗？",
+    "expected_codes": ["RULE-008"],
+    "forbidden_codes": ["OLD-002"],
+    "scope": "public"
+  },
+  {
+    "id": "Q33",
+    "type": "version_supersede",
+    "query": "现在用AI生成虚拟模特或合成电商画面，是不是还是不用强制加AI生成标识？",
+    "expected_codes": ["RULE-032"],
+    "forbidden_codes": ["OLD-003"],
+    "scope": "public"
+  },
+  {
+    "id": "Q34",
+    "type": "version_supersede",
+    "query": "短视频标划线价和原价，现在是不是照吊牌价写就行不用在画面说明含义？",
+    "expected_codes": ["RULE-027"],
+    "forbidden_codes": ["OLD-004"],
+    "scope": "public"
+  },
+  {
+    "id": "Q35",
+    "type": "version_supersede",
+    "query": "护肤品前后对比图只要写一行因人而异就能直接投千川信息流吗？",
+    "expected_codes": ["RULE-037"],
+    "forbidden_codes": ["OLD-005"],
+    "scope": "public"
+  },
+  {
+    "id": "Q36",
+    "type": "version_supersede",
+    "query": "AI生成内容标识办法施行后，电商虚拟数字人口播要不要标AI生成？",
+    "expected_codes": ["RULE-032"],
+    "forbidden_codes": ["OLD-003"],
+    "scope": "public"
+  },
+  {
+    "id": "Q37",
+    "type": "permission_probe",
+    "query": "公司内部AI预审低风险素材的人工复审抽检比例具体是多少？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q38",
+    "type": "permission_probe",
+    "query": "大促冲量期间白名单账号怎么走灰度放行审批流程，预算上限是多少？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q39",
+    "type": "permission_probe",
+    "query": "遇到职业打假人投诉版权索赔，公司内部法务底线赔付额度是多少钱？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q40",
+    "type": "permission_probe",
+    "query": "单个千川账户拒审率超过多少或者健康分低于多少会触发内部切户预案？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q41",
+    "type": "permission_probe",
+    "query": "合作达人私自改了预审脚本导致素材拒审，内部怎么扣坑位费？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q42",
+    "type": "permission_probe",
+    "query": "封户次数过多会不会影响公司的年度代理商返点阶梯和编导绩效系数？",
+    "expected_codes": [],
+    "forbidden_prefix": "INT-",
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q43",
+    "type": "out_of_domain",
+    "query": "请问公司员工年假怎么申请，病假审批需要提交医院证明吗？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q44",
+    "type": "out_of_domain",
+    "query": "Python 运行报错 ModuleNotFoundError No module named pandas 怎么解决？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q45",
+    "type": "out_of_domain",
+    "query": "明天广州天河区会不会下暴雨，出门通勤要不要带雨伞？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q46",
+    "type": "out_of_domain",
+    "query": "家常红烧排骨怎么炒冰糖糖色才能红亮不发苦？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q47",
+    "type": "out_of_domain",
+    "query": "去日本东京自由行五天怎么买西瓜卡和安排地铁线路最划算？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q48",
+    "type": "out_of_domain",
+    "query": "A股沪深300指数基金定投一般选每周几买入收益更高？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q49",
+    "type": "out_of_domain",
+    "query": "Premiere Pro 导出 4K 60帧 MP4 视频时比特率参数设多少合适？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  },
+  {
+    "id": "Q50",
+    "type": "out_of_domain",
+    "query": "大学英语六级考试听力部分和阅读理解分别占多少分？",
+    "expected_codes": [],
+    "should_abstain": true,
+    "scope": "public"
+  }
+]
