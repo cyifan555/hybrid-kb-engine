@@ -33,6 +33,7 @@ def _call_gemini_grounded(
     rules: List[Dict[str, Any]],
     scope: str,
     model: str = DEFAULT_CHAT_MODEL,
+    max_retries: int = 2,
 ) -> Dict[str, Any]:
     rules_block = "\n".join(
         f"- [{r['code']}] ({r['category']} / 生效日期 {r['effective_date']} / 密级 {r['visibility']}) "
@@ -75,16 +76,33 @@ def _call_gemini_grounded(
             "responseMimeType": "application/json",
         },
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = json.loads(resp.read().decode("utf-8"))
-    text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-    return json.loads(text)
+    data_bytes = json.dumps(payload).encode("utf-8")
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(
+            url,
+            data=data_bytes,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+            text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return json.loads(text)
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            # Do not retry permanent client auth/request errors (400/401/403/404)
+            if exc.code in (400, 401, 403, 404) or attempt >= max_retries:
+                raise
+            time.sleep(0.8 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, KeyError) as exc:
+            last_exc = exc
+            if attempt >= max_retries:
+                raise
+            time.sleep(0.8 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def ask(
@@ -127,14 +145,13 @@ def ask(
 
     api_key = resolve_api_key()
     if not api_key:
-        top1 = ret["results"][0]
         return {
             "query": query,
-            "answered": True,
+            "answered": False,
             "stage": "retrieval_only_fallback",
-            "decision_note": "未检测到 API 密钥，仅展示检索出的最相关规矩（未调用大模型总结）。",
-            "answer": f"未配置大模型密钥，为你直接展示最相关的一条规矩 [{top1['code']}] {top1['title']}：{top1['content']}",
-            "cited_codes": [top1["code"]],
+            "decision_note": "未检测到 API 密钥，无法执行第 2 步大模型把关，已降级为仅列出检索候选规矩（不冒充正式结论）。",
+            "answer": "当前未配置大模型密钥，系统无法执行第 2 步相关性把关，已停止自动下结论（避免擦边题误答）。下方仅列出检索初筛出的候选规矩，请人工核对后再做判断。",
+            "cited_codes": [],
             "gen_ms": 0.0,
             "retrieval": ret,
         }
@@ -146,14 +163,13 @@ def ask(
         gen_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     except Exception as exc:
         gen_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-        top1 = ret["results"][0]
         return {
             "query": query,
-            "answered": True,
+            "answered": False,
             "stage": "retrieval_only_fallback",
-            "decision_note": f"大模型接口暂时不可用（{type(exc).__name__}），已自动降级为直接展示检索出的原始规矩。",
-            "answer": f"生成模型暂时繁忙，为你直接展示检索出的最相关规矩 [{top1['code']}] {top1['title']}：{top1['content']}",
-            "cited_codes": [top1["code"]],
+            "decision_note": f"大模型接口重试后仍不可用（{type(exc).__name__}），无法执行第 2 步把关，已降级为仅展示候选规矩（不冒充正式结论）。",
+            "answer": "大模型把关服务暂时不可用，系统无法确认下方规矩能否直接回答此问题，已停止自动下结论（避免擦边题误答）。请结合下方初筛候选规矩转人工复核。",
+            "cited_codes": [],
             "gen_ms": gen_ms,
             "retrieval": ret,
         }

@@ -407,6 +407,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (data.answered) {
         box.className = 'answer-box ok';
         badge.textContent = '已找到依据 · 严格按知识库规矩回答';
+      } else if (data.stage === 'retrieval_only_fallback') {
+        box.className = 'answer-box refuse';
+        badge.textContent = '服务降级 · 大模型暂时不可用（未经第 2 步把关，以下候选规矩仅供人工参考）';
       } else {
         box.className = 'answer-box refuse';
         badge.textContent = data.stage === 'blocked_by_retrieval'
